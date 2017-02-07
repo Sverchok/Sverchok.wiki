@@ -24,6 +24,7 @@ def sn_icosphere(subdiv: Int = 2, diam: Float = 1.0) -> ([Vertices], [Edges], [F
 ```python
 
 
+
 from math import radians
 
 import bmesh
@@ -49,6 +50,7 @@ def make_torus(maj_segs, min_segs, maj_rad, min_rad, abso_maj_rad, abso_min_rad)
         cent=cent, axis=axis, dvec=dvec, angle=angle, 
         space=space, steps=maj_segs, use_duplicate=0
     )
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.0001)
     
     return rxdata_from_bm(bm)
 
