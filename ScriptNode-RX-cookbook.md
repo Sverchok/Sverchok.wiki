@@ -19,11 +19,11 @@ def sn_icosphere(subdiv: Int = 2, diam: Float = 1.0) -> ([Vertices], [Edges], [F
 
 ### Torus
 
-** version 1 **
+*version 1*
+
+This demonstrates how you might chain / compose a number of `bmesh.ops` together to produce a more complex mesh than you started with.
 
 ```python
-
-
 
 from math import radians
 
