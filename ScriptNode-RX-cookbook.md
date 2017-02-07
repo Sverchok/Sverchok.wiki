@@ -71,8 +71,8 @@ from svrx.util.geom import LinearSpline
 
 @node_script
 def linear_spline(verts: Vertices = Required,
-                 t: Float = 0.5,
-                ) -> Vertices:
+                  t: Float = 0.5,
+                  ) -> Vertices:
     spl = LinearSpline(verts[:,:3])
     points_out = np.ones((len(t), 4), dtype=np.float64)
     points_out[:, :3] = spl.eval(t)
@@ -100,8 +100,8 @@ from svrx.nodes.node_base import node_func
 
 @node_func(bl_idname='SvRxMyInterpolNode')
 def linear_spline(verts: Vertices = Required,
-                 t: Float = 0.5,
-                ) -> Vertices:
+                  t: Float = 0.5,
+                  ) -> Vertices:
     spl = LinearSpline(verts[:,:3])
     points_out = np.ones((len(t), 4), dtype=np.float64)
     points_out[:, :3] = spl.eval(t)
