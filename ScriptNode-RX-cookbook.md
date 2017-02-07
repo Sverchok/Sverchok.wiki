@@ -43,7 +43,7 @@ def make_torus(maj_segs, min_segs, maj_rad, min_rad, abso_maj_rad, abso_min_rad)
     bm = bmesh.new()
     bmesh.ops.create_circle(bm, cap_ends=False, diameter=min_rad*2, segments=min_segs)
     bmesh.ops.rotate(bm, cent=cent, matrix=matrix_rotate, verts=bm.verts[:], space=space)
-    bmesh.ops.translate(bm, vec=(0,0,abso_maj_rad), space=space, verts=bm.verts[:])
+    bmesh.ops.translate(bm, vec=(0,maj_rad,0), space=space, verts=bm.verts[:])
     bmesh.ops.spin(
         bm, geom=bm.verts[:]+bm.edges[:],
         cent=cent, axis=axis, dvec=dvec, angle=angle, 
