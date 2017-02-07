@@ -65,7 +65,7 @@ def sn_make_torus(
 ## From script to node
 
 Below is a script for doing linear interpolation.
-```
+```python
 
 from svrx.util.geom import LinearSpline
 
@@ -90,7 +90,7 @@ To turn this into a node the following changes need to be implemented.
 
 Full node below
 
-```
+```python
 import numpy as np
 
 from svrx.typing import Vertices, Float, Required
