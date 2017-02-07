@@ -46,7 +46,8 @@ def make_torus(maj_segs, min_segs, maj_rad, min_rad):
     bmesh.ops.translate(bm, vec=(0,maj_rad,0), verts=bm.verts[:])
     bmesh.ops.spin(
         bm, geom=bm.verts[:]+bm.edges[:],
-        cent=cent, axis=axis, dvec=dvec, angle=radians(360), steps=maj_segs, use_duplicate=0
+        cent=cent, axis=axis, dvec=dvec, angle=radians(360),
+        steps=maj_segs, use_duplicate=0
     )
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.0001)
     
