@@ -60,3 +60,50 @@ def sn_make_torus(
     min_rad: Float = 0.2) ->  ([Vertices], [Edges], [Faces]):
     return list(make_torus(maj_segs, min_segs, maj_rad, min_rad))  
 ```
+
+
+## From script to node
+
+Below is a script for doing linear interpolation.
+```
+
+from svrx.util.geom import LinearSpline
+
+@node_script
+def linear_spline(verts: Vertices = Required,
+                 t: Float = 0.5,
+                ) -> Vertices:
+    spl = LinearSpline(verts[:,:3])
+    points_out = np.ones((len(t), 4), dtype=np.float64)
+    points_out[:, :3] = spl.eval(t)
+    return points_out
+```
+
+To turn this into a node the following changes need to be implemented.
+
+1. Import needs to be explicit
+2. ```node_script``` changes to ```node_func```
+3. A ```bl_idname``` needs to be set. It **must** start with ```SvRx```. 
+4. Place into a file in ```nodes/<subdir>``` 
+5. Note that the function itself is unchanged. 
+6. It will automatically appear in the menu when you restart blender.
+
+Full node below
+
+```
+import numpy as np
+
+from svrx.typing import Vertices, Float, Required
+from svrx.util.geom import LinearSpline
+from svrx.nodes.node_base import node_func
+
+
+@node_func(bl_idname='SvRxMyInterpolNode')
+def linear_spline(verts: Vertices = Required,
+                 t: Float = 0.5,
+                ) -> Vertices:
+    spl = LinearSpline(verts[:,:3])
+    points_out = np.ones((len(t), 4), dtype=np.float64)
+    points_out[:, :3] = spl.eval(t)
+    return points_out
+```
