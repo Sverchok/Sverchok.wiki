@@ -47,7 +47,7 @@ def make_torus(maj_segs, min_segs, maj_rad, min_rad, abso_maj_rad, abso_min_rad)
     bmesh.ops.spin(
         bm, geom=bm.verts[:]+bm.edges[:],
         cent=cent, axis=axis, dvec=dvec, angle=angle, 
-        space=space, steps=maj_segs, use_duplicate=True
+        space=space, steps=maj_segs, use_duplicate=0
     )
     
     return rxdata_from_bm(bm)
