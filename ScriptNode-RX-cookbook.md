@@ -62,6 +62,11 @@ def sn_make_torus(
     return list(make_torus(maj_segs, min_segs, maj_rad, min_rad))  
 ```
 
+*Version 2*
+
+for brevity, a gist. This torus includes a phase option.  
+https://gist.github.com/zeffii/71c969a5d3a8b9f339686a280e7dd789
+
 
 ## From script to node
 
