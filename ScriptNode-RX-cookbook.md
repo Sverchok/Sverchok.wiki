@@ -3,18 +3,18 @@
 ```python
 
 import bmesh
-from svrx.util.geom import vectorize
+from svrx.util.geom import generator
 from svrx.util.mesh import rxdata_from_bm
 
-@vectorize
 def make_icosphere(subdiv, diam):
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=subdiv, diameter=diam, calc_uvs=False)
     return rxdata_from_bm(bm)
 
 @node_script
-def sn_icosphere(subdiv: Int = 2, diam: Float = 1.0) -> ([Vertices], [Edges], [Faces]):
-    return list(make_icosphere(min(subdiv, 5), diam))  
+@generator
+def sn_icosphere(subdiv: Int(min=0, max=5) = 2, diam: Float = 1.0) -> ([Vertices], [Edges], [Faces]):
+    return make_icosphere(min(subdiv, 5), diam)  
 ```
 
 ### Torus
@@ -30,16 +30,15 @@ from math import radians
 import bmesh
 from mathutils import Matrix
 
-from svrx.util.geom import vectorize
+from svrx.util.geom import generator
 from svrx.util.mesh import rxdata_from_bm
 
-@vectorize
 def make_torus(maj_segs, min_segs, maj_rad, min_rad):
     matrix_rotate = Matrix.Rotation(radians(90.0), 3, 'Y')
     axis = (0,0,1)
     dvec = cent = (0,0,0)
     angle = radians(360)
-    
+
     bm = bmesh.new()
     bmesh.ops.create_circle(bm, cap_ends=False, diameter=min_rad*2, segments=min_segs)
     bmesh.ops.rotate(bm, cent=cent, matrix=matrix_rotate, verts=bm.verts[:])
@@ -50,16 +49,17 @@ def make_torus(maj_segs, min_segs, maj_rad, min_rad):
         steps=maj_segs, use_duplicate=0
     )
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.0001)
-    
+
     return rxdata_from_bm(bm)
 
 @node_script
+@generator
 def sn_make_torus(
     maj_segs: Int = 10,
     min_segs: Int = 6,
     maj_rad: Float = 1.0,
     min_rad: Float = 0.2) ->  ([Vertices], [Edges], [Faces]):
-    return list(make_torus(maj_segs, min_segs, maj_rad, min_rad))  
+    return make_torus(maj_segs, min_segs, maj_rad, min_rad)  
 ```
 
 *Version 2*
@@ -72,6 +72,8 @@ https://gist.github.com/zeffii/71c969a5d3a8b9f339686a280e7dd789
 
 Below is a script for doing linear interpolation.
 ```python
+
+import numpy as np
 
 from svrx.util.geom import LinearSpline
 
@@ -89,9 +91,9 @@ To turn this into a node the following changes need to be implemented.
 
 1. Import needs to be explicit
 2. ```node_script``` changes to ```node_func```
-3. A ```bl_idname``` needs to be set. It **must** start with ```SvRx```. 
-4. Place into a file in ```nodes/<subdir>``` 
-5. Note that the function itself is unchanged. 
+3. A ```bl_idname``` needs to be set. It **must** start with ```SvRx```.
+4. Place into a file in ```nodes/<subdir>```
+5. Note that the function itself is unchanged.
 6. It will automatically appear in the menu when you restart blender.
 
 Full node below
