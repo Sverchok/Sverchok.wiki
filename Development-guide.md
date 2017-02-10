@@ -12,7 +12,7 @@ The best way to learn is by example, the best way to actually test things is usi
 
 ### 1 A topology creator
 
-The first example is a mesh topology creator for a line, take a group of vertices and generate the mesh edge topology. 
+The first example is a mesh topology creator for a line, take a group of vertices and generate the mesh edge topology.
 
 ```python
 
@@ -36,7 +36,7 @@ Required arguments are ```bl_idname``` (or ```id``` for multi mode nodes). As op
 ```python
 def line(verts: Vertices = Required) -> (Vertices, Edges, Faces):
 ```  
-The function definition line uses python function annotations to provide type information metadata to the system to describe both expected data type and which sockets to use. 
+The function definition line uses python function annotations to provide type information metadata to the system to describe both expected data type and which sockets to use.
 For arguments the syntax is ```(name : Type = default)``` followed by ```->``` and a either a single return type like ```-> Float``` or a tuple ```(Vertices, Edges, Faces)```. By default the socket will take name of the type but if for example a richer name is needed the syntax is ```Vertices("Normals")``` and the ```Normals``` becomes the socket name.
 
 The function body is standard python using the numpy library. Count the vertices, create an ```np.array``` as giving the edges index. (If count == 4 -> [[0, 1],[1, 2], [2, 3]]). It also return the incoming vertices and uses ```None``` for an empty value for faces, this part is to keep an consistent function signature with other topology generators.
@@ -69,16 +69,69 @@ Where the list wrapping describes that the output will be a list of ```Vertices`
 
 ### Helper functions
 
-*In progress below*
+*In progress*
 
 
 ## Type system and data types
 
+Type | Socket class | data description
+--------|-----------|----
+Number  |  SvRxFloatSocket | Generic number, either float or int
+Int  |  SvRxIntSocket | np.int shape = (N,)
+Float  |  SvRxFloatSocket | np.float64 shape = (N,)
+Color  |  SvRxColorSocket | np.float64 shape=(N, 4) RGBA
+Vector  |  SvRxVectorSocket | np.float64 shape=(N,4), used for when you want a vector input in the socket.
+Vertices  |  SvRxVertexSocket | np.float64 shape=(N,4)
+Edges  |  SvRxTopoSocket | np.uint, shape = (N, 2)
+Faces  |  SvRxTopoSocket | SFaces class
+TopoData  |  SvRxTopoSocket | Generic topological data, accepts both edges or faces.
+SMesh  |  SvRxMeshSocket | SMesh a custom SvRx Mesh class under development
+BMesh | SvRxMeshSocket | Bmesh blender messh module
+Object  |  SvRxObjectSocket | Blender object reference
+Matrix  |  SvRxMatrixSocket | np 4x4 Matrix
+Anytype  |  SvRxAnySocket | Generic type
+String  |  SvRxStringSocket | str
+
+Apart from sockets node functions can specify the following data types corresponding to blender properties. These will by default be drawn in the node using the ```draw_buttons```, for specialized drawing, it is possible to either override the class or the provide just a ```draw_buttons``` function.
+
+Type | Property | value
+--------|-----------|----
+IntP | IntProperty | int
+FloatP | FloatProperty | float
+VectorP | FloatVectorProperty | [float]
+StringP | StringProperty | str
+EnumP | EnumProperty | str in {enum values}
+BoolP | BoolProperty | int in {0, 1}
 
 ## Advanced nodes
 
+Some nodes are slightly more advanced than others.
+
 ### Multi mode nodes
+
+Nodes that have separate modes that are logically group together.
+
+Multi mode nodes are declared as follows:
+The first node, which becomes the default, needs to set a ```multi_label``` and ```id```. The following calls to ```@node_func``` will need to set ```id``` and they will be automaticlly added as modes in a dropdown menu. There are no limits about matching function signatures or such things, the nodes will change when you change mode following the new function signature.
+
+Any properties used by the multi mode node or class overrides have to be declared in the first node.
+
+```python
+@node_func(bl_idname='SvRxNodeBmeshGenerate', multi_label="Bmesh Gen", id=0)
+def create_monkey() -> BMesh:
+    bm = bmesh.new()
+    bmesh.ops.create_monkey(bm)
+    return bm
+
+
+@node_func(id=2)
+@generator
+def create_cube(size: Float = 1.0) -> [BMesh]:
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=size)
+    return bm
+```
 
 ### Stateful nodes
 
-
+These are nodes that can store information and implement to special calls. Even though I think this won't change that much for now just look at [Mesh out](https://github.com/Sverchok/Sverchok/blob/master/nodes/output/mesh_out.py)
