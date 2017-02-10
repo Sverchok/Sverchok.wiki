@@ -8,7 +8,7 @@ Also important to note is that redux relies heavily on numpy.
 
 ## Examples
 
-The best way to learn is by example.
+The best way to learn is by example, the best way to actually test things is using the Script node. For some examples see [ScriptNode Cookbook](https://github.com/Sverchok/Sverchok/wiki/ScriptNode-RX-cookbook)
 
 ### 1 A topology creator
 
@@ -67,9 +67,12 @@ Here we have generator function circle using a function called circle that retur
  ```
 Where the list wrapping describes that the output will be a list of ```Vertices``` and not just a single ```np.array``` of Vertices, and so on for the other types. The ```@generator``` is appropriate when the level of complexity goes up.
 
-## Type system and data types.
+### Helper functions
 
 *In progress below*
+
+
+## Type system and data types
 
 
 ## Advanced nodes
