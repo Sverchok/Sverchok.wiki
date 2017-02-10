@@ -70,6 +70,8 @@ Where the list wrapping describes that the output will be a list of ```Vertices`
 ### Some notes
 
 1. Never modify function arguments, make a copy as needed.
+2. Use ```numpy``` instead of ```math```, specifically make it clear by using the convention ```import numpy as np```
+3. Avoid, as far as possible, ```bpy``` and associated functions/operators.
 
 ### Helper functions
 
