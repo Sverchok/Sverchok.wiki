@@ -37,7 +37,7 @@ Required arguments are ```bl_idname``` (or ```id``` for multi mode nodes). As op
 def line(verts: Vertices = Required) -> (Vertices, Edges, Faces):
 ```  
 The function definition line uses python function annotations to provide type information metadata to the system to describe both expected data type and which sockets to use.
-For arguments the syntax is ```(name : Type = default)``` followed by ```->``` and a either a single return type like ```-> Float``` or a tuple ```(Vertices, Edges, Faces)```. By default the socket will take name of the type but if for example a richer name is needed the syntax is ```Vertices("Normals")``` and the ```Normals``` becomes the socket name.
+For arguments the syntax is ```(name : Type = default)``` followed by ```->``` and a either a single return type like ```-> Float``` or a tuple ```(Vertices, Edges, Faces)```. By default the socket will take name of the type but if another name is needed the syntax is ```Vertices("Normals")``` and then ```Normals``` becomes the socket name.
 
 The function body is standard python using the numpy library. Count the vertices, create an ```np.array``` as giving the edges index. (If count == 4 -> [[0, 1],[1, 2], [2, 3]]). It also return the incoming vertices and uses ```None``` for an empty value for faces, this part is to keep an consistent function signature with other topology generators.
 ```python
