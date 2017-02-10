@@ -74,6 +74,8 @@ Where the list wrapping describes that the output will be a list of ```Vertices`
 
 ## Type system and data types
 
+Note that the socket class isn't needed when writing nodes, rely on the type system and let it manage the socket types classes for you.
+
 Type | Socket class | data description
 --------|-----------|----
 Number  |  SvRxFloatSocket | Generic number, either float or int
