@@ -67,6 +67,10 @@ Here we have generator function circle using a function called circle that retur
  ```
 Where the list wrapping describes that the output will be a list of ```Vertices``` and not just a single ```np.array``` of Vertices, and so on for the other types. The ```@generator``` is appropriate when the level of complexity goes up.
 
+### Some notes
+
+1. Never modify function arguments, make a copy as needed.
+
 ### Helper functions
 
 *In progress*
