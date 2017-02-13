@@ -1,6 +1,6 @@
 As we build a system with numpy it helps to document `np` tricks/patterns in one place.
 
-### repitition
+### repetition
 
 [**repeat 🔗**](https://docs.scipy.org/doc/numpy/reference/generated/numpy.repeat.html)
 ```
