@@ -18,7 +18,7 @@ np.tile(a, 2)
 ### remapping a range
 
 ```python
-current_range = [-10.0, 3.0]   # [np.min(some_1d_array), np.min(some_1d_array)]
+current_range = [-10.0, 3.0]   # [np.min(some_1d_array), np.max(some_1d_array)]
 new_range = [0.0, 1.0]
 out = np.interp(some_1d_array, current_range, new_range)
 ```
